@@ -3,7 +3,6 @@
 #include "framework.hpp"
 
 #include <cstdint>
-#include <map>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -48,35 +47,15 @@ public:
     }
 
     static constexpr OutputType exercise1(const RuntimeInputType input) {
-        class Waypoints {
-        public:
-            constexpr uint8_t stepsToNext(const char c) {
-                uint8_t ret = 1; // The robot HAS to move
-                while (waypoints[(ret + pos) % waypoints.length()] != c) {
-                    ret++;
-                }
-                pos += ret;
-                pos %= static_cast<uint8_t>(waypoints.length());
+        size_t sum = 0;
 
-                return ret;
-            }
+        char start = 'r'; // Always starting on red
+        for (const char dest: input) {
+            sum += static_cast<size_t>((getIndex(dest) - getIndex(start) + 5) % 6 + 1);
+            start = dest;
+        }
 
-            constexpr uint64_t walk(const RuntimeInputType program) {
-                uint64_t ret = 0;
-
-                for (const auto c: program) {
-                    ret += stepsToNext(c);
-                }
-
-                return ret;
-            }
-
-        private:
-            const std::string_view waypoints = "roygbv";
-            uint8_t pos = 0;
-        } waypoints;
-
-        return waypoints.walk(input);
+        return sum;
     }
 
     static constexpr OutputType exercise2(const RuntimeInputType input) {

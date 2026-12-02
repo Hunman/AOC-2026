@@ -44,7 +44,7 @@ public:
     // clang-format off
     [[= Testikles::Provider{getExample2TestCasesFunction} ]]
     [[= Testikles::ProviderName{labelProperty} ]]
-    void testExercise2Runtime(Example e) {
+    void testExercise2Runtime(const Example e) {
         // clang-format on
         auto output = Day2::exercise2(e.input);
 
