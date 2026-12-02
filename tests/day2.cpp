@@ -50,6 +50,36 @@ public:
 
         assertThat(EXPRESSION(output)).equals(e.expected);
     }
+
+    void testExercise1Compiletime() {
+        {
+            constexpr auto output = Day2::exercise1("roygbv");
+            assertThat(EXPRESSION(output)).equals(11);
+        }
+        {
+            constexpr auto output = Day2::exercise1("vbgyor");
+            assertThat(EXPRESSION(output)).equals(30);
+        }
+        {
+            constexpr auto output = Day2::exercise1("vvvvvv");
+            assertThat(EXPRESSION(output)).equals(35);
+        }
+    }
+
+    void testExercise2Compiletime() {
+        {
+            constexpr auto output = Day2::exercise2("vrvbvg");
+            assertThat(EXPRESSION(output)).equals(33);
+        }
+        {
+            constexpr auto output = Day2::exercise2("groovyyoyo");
+            assertThat(EXPRESSION(output)).equals(55);
+        }
+        {
+            constexpr auto output = Day2::exercise2("roygbvroygbvroygbv");
+            assertThat(EXPRESSION(output)).equals(103);
+        }
+    }
 };
 
 TESTIKLES_REGISTER(Day2Test);
