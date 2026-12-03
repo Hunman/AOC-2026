@@ -42,7 +42,7 @@ public:
             case 'v':
                 return 5;
             default:
-                std::unreachable();
+                return -1;
         }
     }
 
