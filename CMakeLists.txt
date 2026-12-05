@@ -115,3 +115,5 @@ endforeach ()
 
 # Day 3's compile-time part 2 needs over 2^29 constexpr operations
 set_source_files_properties(mains/day3.cpp PROPERTIES COMPILE_OPTIONS "-fconstexpr-ops-limit=1073741824")
+# Day 4's compile-time run needs over 2^28 constexpr operations
+set_source_files_properties(mains/day4.cpp PROPERTIES COMPILE_OPTIONS "-fconstexpr-ops-limit=536870912")

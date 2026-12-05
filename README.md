@@ -19,6 +19,8 @@ Puzzle inputs go in `input/dayN.txt` and are not committed.
 | Day 1 |  Works  |    Works     |
 | Day 2 |  Works  |    Works     |
 | Day 3 |  Works  |  Works[^1]   |
-| Day 4 |  Works  |    TODO     |
+| Day 4 |  Works  |  Works[^2]   |
 
 [^1]: Needs `-fconstexpr-ops-limit=1073741824` (set for `mains/day3.cpp` in `CMakeLists.txt`); part 2's algorithm needs optimising to fit under GCC's default limit.
+
+[^2]: Needs `-fconstexpr-ops-limit=536870912` (set for `mains/day4.cpp` in `CMakeLists.txt`); part 2's algorithm needs optimising to fit under GCC's default limit.
