@@ -4,6 +4,12 @@
 
 Solutions in C++26.
 
+## Prerequisites
+
+- Puzzle inputs go in `input/dayN.txt` and are not committed.
+- Each input must end with a newline: compile-time parsers such as days 1 and 4 count lines by `\n`, so a missing final newline drops the last line. `.editorconfig` adds it on save.
+
+## Usage
 ```sh
 scripts/new-day.sh 1
 cmake -B cmake-build-release -DCMAKE_BUILD_TYPE=Release
@@ -12,7 +18,7 @@ cmake-build-release/day1
 ctest --test-dir cmake-build-release --output-on-failure
 ```
 
-Puzzle inputs go in `input/dayN.txt` and are not committed.
+## Progress
 
 |  Day  | Runtime | Compile time |
 |:-----:|:-------:|:------------:|
