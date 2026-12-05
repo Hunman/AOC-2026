@@ -67,6 +67,159 @@ public:
 
         assertThat(EXPRESSION(output)).equals(e.expected);
     }
+
+    void testExercise1Compiletime1() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#...#...............#...#";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime2() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = ".#..#...........#..#.....";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime3() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "...........##...##.......";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime4() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#.###.##.###.##.#.#..##.#";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime5() {
+        constexpr size_t dimensions = 4;
+        constexpr std::string_view input = "#..#.##..##.#..#";
+        constexpr uint64_t expected = 2;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime6() {
+        constexpr size_t dimensions = 7;
+        constexpr std::string_view input = "#...#...........#...#.......#...#...........#...#";
+        constexpr uint64_t expected = 2;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime7() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = ".##...##.#.....#.##...##.";
+        constexpr uint64_t expected = 2;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise1Compiletime8() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#.#.#.....#.#.#.....#.#.#";
+        constexpr uint64_t expected = 5;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime9() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#########################";
+        constexpr uint64_t expected = 30;
+
+        constexpr auto output = Day3::exercise1(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime1() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#...#...............#...#";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime2() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = ".#.......#.....#.......#.";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime3() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "..#.......#...#.......#..";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime4() {
+        constexpr size_t dimensions = 7;
+        constexpr std::string_view input = "....#.........#...................#.........#....";
+        constexpr uint64_t expected = 1;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime5() {
+        constexpr size_t dimensions = 7;
+        constexpr std::string_view input = "#..#..#..............#..#..#..............#..#..#";
+        constexpr uint64_t expected = 6;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime6() {
+        constexpr size_t dimensions = 7;
+        constexpr std::string_view input = "..#........#...#....#...#...#....#...#........#..";
+        constexpr uint64_t expected = 6;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime7() {
+        constexpr size_t dimensions = 5;
+        constexpr std::string_view input = "#.###.##.###.##.#.#..##.#";
+        constexpr uint64_t expected = 5;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
+
+    void testExercise2Compiletime8() {
+        constexpr size_t dimensions = 7;
+        constexpr std::string_view input = "#################################################";
+        constexpr uint64_t expected = 196;
+
+        constexpr auto output = Day3::exercise2(Day3::Forest{dimensions, input});
+        assertThat(EXPRESSION(output)).equals(expected);
+    }
 };
 
 TESTIKLES_REGISTER(Day3Test);
