@@ -41,10 +41,11 @@ public:
     static constexpr char wildcard = '?';
 
     static constexpr OutputType solveOne(const InnerType &input) {
+        std::string attempt{input};
         for (size_t attemptLength = 1; attemptLength < input.length(); attemptLength++) {
             auto ret = [&]() -> std::optional<size_t> {
-                std::string attempt(attemptLength, wildcard);
-                for (size_t i = 0; i < input.length(); i++) {
+                std::copy_n(input.begin(), attemptLength, attempt.begin());
+                for (size_t i = attemptLength; i < input.length(); i++) {
                     char &c = attempt[i % attemptLength];
                     const char inspected = input[i];
                     if (c == wildcard) {
