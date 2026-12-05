@@ -112,3 +112,6 @@ foreach (DAY_SOURCE ${DAY_SOURCES})
     string(REGEX REPLACE "^day" "" DAY "${DAY_NAME}")
     make_day(${DAY})
 endforeach ()
+
+# Day 3's compile-time part 2 needs over 2^29 constexpr operations
+set_source_files_properties(mains/day3.cpp PROPERTIES COMPILE_OPTIONS "-fconstexpr-ops-limit=1073741824")

@@ -2,7 +2,7 @@
 
 #include <fstream>
 
-using InputType = Day3::InputType;
+using InputType = Day3::InputType<Day3::RuntimeContainer>;
 using OutputType = Day3::OutputType;
 
 InputType Day3::getInput() {

@@ -7,11 +7,19 @@
 
 class Day3: public Day<3> {
 public:
+    using RuntimeContainer = std::vector<bool>;
+
+    template <size_t S>
+    using CompileTimeContainer = std::array<bool, S>;
+
+    template <typename Container = RuntimeContainer>
     class Forest {
     public:
         constexpr Forest(size_t dimensions, std::string_view input):
-            dimensions(dimensions),
-            _trees(dimensions * dimensions, false) {
+            dimensions(dimensions) {
+            if constexpr (std::is_same_v<Container, RuntimeContainer>) {
+                _trees = Container(dimensions * dimensions, false);
+            }
             size_t treePos = 0;
             for (size_t i = 0; i < input.length(); i++) {
                 if (input[i] == '\n') {
@@ -28,21 +36,36 @@ public:
         const size_t dimensions;
 
     private:
-        std::vector<bool> _trees;
+        Container _trees;
 
         friend Day3;
     };
 
-    using InputType = Forest;
+    template <typename C>
+    using InputType = Forest<C>;
+
     using OutputType = uint64_t;
 
-    static InputType getInput();
+    static InputType<RuntimeContainer> getInput();
 
-    static bool isSquare(const InputType &input, size_t col, size_t row, size_t sideLength, size_t offset = 0);
+#if __has_embed("day3.txt") == __STDC_EMBED_FOUND__
+    static consteval auto getConstInput() {
+        // clang-format off
+        static constexpr char bytes[] = {
+            #embed "day3.txt"
+        };
+        // clang-format on
 
+        constexpr std::string_view input{std::begin(bytes), std::end(bytes)};
 
+        constexpr size_t dimensions = input.find_first_of('\n');
+        return Forest<CompileTimeContainer<dimensions * dimensions>>{dimensions, input};
+    }
+#endif
+
+    template <typename C>
     static constexpr bool isSquare(
-        const InputType &input,
+        const InputType<C> &input,
         const size_t col,
         const size_t row,
         const size_t sideLength,
@@ -56,7 +79,8 @@ public:
         return top && right && bottom && left;
     }
 
-    static constexpr OutputType exercise1(const InputType &input) {
+    template <typename C>
+    static constexpr OutputType exercise1(const InputType<C> &input) {
         size_t ret = 0;
 
         for (size_t y = 0; y < input.dimensions - 1; y++) {
@@ -77,7 +101,8 @@ public:
         return ret;
     }
 
-    static constexpr OutputType exercise2(const InputType &input) {
+    template <typename C>
+    static constexpr OutputType exercise2(const InputType<C> &input) {
         size_t ret = 0;
 
         for (size_t y = 0; y < input.dimensions - 1; y++) {
