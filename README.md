@@ -1,5 +1,7 @@
 # Advent of Code 2026
 
+[![Tests](https://github.com/Hunman/AOC-2026/actions/workflows/cmake-tests.yml/badge.svg?branch=master)](https://github.com/Hunman/AOC-2026/actions/workflows/cmake-tests.yml)
+
 Solutions in C++26.
 
 ```sh
@@ -11,3 +13,11 @@ ctest --test-dir cmake-build-release --output-on-failure
 ```
 
 Puzzle inputs go in `input/dayN.txt` and are not committed.
+
+|  Day  | Runtime | Compile time |
+|:-----:|:-------:|:------------:|
+| Day 1 |  Works  |    Works     |
+| Day 2 |  Works  |    Works     |
+| Day 3 |  Works  |  Works[^1]   |
+
+[^1]: Needs `-fconstexpr-ops-limit=1073741824` (set for `mains/day3.cpp` in `CMakeLists.txt`); part 2's algorithm needs optimising to fit under GCC's default limit.
