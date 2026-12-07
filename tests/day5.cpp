@@ -151,7 +151,7 @@ public:
     }
 
     void testExercise1Runtime() {
-        auto output = Day5::exercise1({
+        auto output = Day5::exercise1(std::vector{
             Day5::parseButton("[9]"),
             Day5::parseButton("[*9]"),
             Day5::parseButton("[/2]"),
@@ -164,7 +164,33 @@ public:
     }
 
     void testExercise2Runtime() {
-        auto output = Day5::exercise2({
+        auto output = Day5::exercise2(std::vector{
+            Day5::parseButton("[9]"),
+            Day5::parseButton("[*9]"),
+            Day5::parseButton("[/2]"),
+            Day5::parseButton("[1->9]"),
+            Day5::parseButton("[oct]"),
+            Day5::parseButton("[bksp]"),
+        });
+
+        assertThat(EXPRESSION(output)).equals(35332647);
+    }
+
+    void testExercise1Compiletime() {
+        constexpr auto output = Day5::exercise1(std::array{
+            Day5::parseButton("[9]"),
+            Day5::parseButton("[*9]"),
+            Day5::parseButton("[/2]"),
+            Day5::parseButton("[1->9]"),
+            Day5::parseButton("[oct]"),
+            Day5::parseButton("[bksp]"),
+        });
+
+        assertThat(EXPRESSION(output)).equals(4268);
+    }
+
+    void testExercise2Compiletime() {
+        constexpr auto output = Day5::exercise2(std::array{
             Day5::parseButton("[9]"),
             Day5::parseButton("[*9]"),
             Day5::parseButton("[/2]"),
